@@ -61,7 +61,7 @@ h1,h2 { color:var(--blue); font:italic 600 min(8.9vw,8svh,5.25rem)/1.13 Lora,ser
 h1 span, #wishes h2 {
   display:block;
   color:var(--red);
-  font:400 min(20vw,14svh,9.5rem)/1 Marck,cursive;
+  font:400 min(17vw,14svh,9.5rem)/1 Marck,cursive;
   letter-spacing:-.06em;
   transform:rotate(-5deg);
   margin:.115em 0 .145em;

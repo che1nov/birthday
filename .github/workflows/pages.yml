@@ -24,9 +24,16 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: node --check birthday/dist/card.js
+      - name: Prepare both cards
+        run: |
+          node --check birthday/dist/card.js
+          node --check journey/journey.js
+          test -s journey/assets/contract.mp3
+          mkdir -p _site/journey
+          cp -R birthday/dist/. _site/
+          cp -R journey/index.html journey/style.css journey/journey.js journey/assets _site/journey/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: birthday/dist
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

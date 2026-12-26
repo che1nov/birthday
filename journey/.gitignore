@@ -1,0 +1,5 @@
+# Keep local material and the standalone copy out of Git.
+/source/
+/README.md
+/*.html
+!/index.html

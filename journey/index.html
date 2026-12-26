@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff6ef">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Сегодня всё про тебя, Карина!</title>
+  <link rel="preload" as="font" href="assets/cormorant.ttf" crossorigin>
+  <link rel="preload" as="font" href="assets/marck.ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="journey.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="glint" viewBox="0 0 32 32"><path d="M13 3Q13 16 1 17Q13 17 13 30Q14 17 25 17Q14 16 13 3ZM25 1Q25 7 19 8Q25 8 25 14Q26 8 31 8Q26 7 25 1Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="star" viewBox="0 0 64 64"><path d="M32 2Q35 2 41 21L61 24Q64 25 48 41L51 60Q50 63 32 52L13 61Q11 61 16 41L2 26Q1 23 23 21L30 4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M2 10.6 20.5 3c1.6-.6 2 .3 1.7 2l-3 15.1c-.2 1.1-.9 1.3-1.8.7l-6-4.4c-.9-.7-.9-1.1 0-2l6.3-6.1c.6-.7.1-.9-.5-.5L8.3 13.5c-.7.4-1.3.4-2.1.2l-4.1-1.3c-1.4-.5-1.3-1.3-.1-1.8Z"/></symbol>
+  </svg>
+  <div id="air" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <audio id="song" src="assets/contract.mp3" preload="none" loop></audio>
+  <header>
+    <button id="back" class="plain" hidden>Назад</button>
+    <div id="steps" role="progressbar" aria-label="Страницы" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1">
+      <div id="marks" aria-hidden="true"></div>
+      <span><b id="page">01</b> / 12</span>
+    </div>
+    <button id="sound" aria-label="Включить музыку" aria-pressed="false" title="Включить музыку">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+        <path d="M9 17V6L20 3.5V15M9 9l11-2.5"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="slash" d="m3 2 18 20"/>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <section id="start" class="split">
+      <div class="visual"><img class="present" src="assets/present.jpg" alt="Подарок в пионах с большим атласным бантом" fetchpriority="high"></div>
+      <div class="copy">
+        <h1 tabindex="-1"><em>Карина,</em> сегодня особенный&nbsp;день</h1>
+        <p>И кое-кто подготовил для тебя небольшой сюрприз.</p>
+        <button class="primary" data-next><svg aria-hidden="true"><use href="#glint"/></svg>Открыть сюрприз</button>
+      </div>
+    </section>
+    <section id="secret" hidden>
+      <h2 tabindex="-1">Секретное письмо</h2>
+      <p>Это письмо предназначено исключительно для Карины.</p>
+      <button id="envelope" aria-label="Снять печать с конверта" aria-expanded="false">
+        <span class="flap"></span>
+        <span class="note">Сегодня всё<br>про тебя!</span>
+        <span class="pocket"></span><span class="seal">К</span>
+      </button>
+      <button class="primary" id="openLetter">Открыть конверт</button>
+    </section>
+    <section id="birthday" class="split" hidden>
+      <div class="visual"><div class="spot cake" role="img" aria-label="Торт со свечами и розовыми пионами"></div></div>
+      <div class="copy">
+        <h2 tabindex="-1">С днём рождения, <em>Карина!</em></h2>
+        <p>Пусть этот день станет началом чего-то прекрасного.</p>
+        <button class="primary" data-next>Посмотреть на звёзды</button>
+      </div>
+    </section>
+    <section id="stars" hidden>
+      <h2 tabindex="-1">Созвездие пожеланий</h2>
+      <p>Коснись каждой звезды, чтобы узнать, что я тебе желаю.</p>
+      <div id="constellation">
+        <svg viewBox="0 0 400 180" aria-hidden="true"><path d="M40 104 118 36 201 131 276 79 357 44" fill="none" stroke="currentColor" stroke-dasharray="3 7" stroke-width="2" stroke-linecap="round"/></svg>
+        <div id="starButtons"></div>
+      </div>
+      <div id="blessing" class="reveal" aria-live="polite"></div>
+      <button class="primary" data-next disabled>Узнать предсказание</button>
+    </section>
+    <section id="fortune" hidden>
+      <h2 tabindex="-1">Что ждёт тебя в этом году?</h2>
+      <p>В этом печенье спрятано предсказание.</p>
+      <button id="cookie" aria-label="Открыть печенье с предсказанием" aria-expanded="false">
+        <span class="spot biscuit"></span><span class="spot biscuit"></span>
+      </button>
+      <p id="prediction" hidden>Впереди тебя ждёт много прекрасных моментов, неожиданных радостей и приятных встреч.</p>
+      <button class="primary" id="crack">Разломить печенье</button>
+    </section>
+    <section id="garden" hidden>
+      <h2 tabindex="-1">Букет для тебя</h2>
+      <p>Цветы без повода прекрасны. Но сегодня повод особенный.</p>
+      <button id="bouquet" aria-label="Добавить цветок в букет">
+        <span class="tie"></span>
+      </button>
+      <button id="grow" class="primary">Добавить цветок</button>
+      <small id="flowersCount" aria-live="polite"></small>
+    </section>
+    <section id="pop" hidden>
+      <h2 tabindex="-1">Лопни шарики!</h2>
+      <p>В каждом спрятано кое-что хорошее.</p>
+      <div id="balloons"></div>
+      <div class="reveal" id="compliment" aria-live="polite"></div>
+      <button class="primary" data-next disabled>Загадать желание</button>
+    </section>
+    <section id="dream" hidden>
+      <div class="spot moon" aria-hidden="true"></div>
+      <h2 tabindex="-1">Загадай желание</h2>
+      <p>Закрой глаза на несколько секунд и загадай то, чего тебе действительно хочется.</p>
+      <button class="primary" data-next><svg aria-hidden="true"><use href="#glint"/></svg>Желание загадано</button>
+    </section>
+    <section id="words" hidden>
+      <div class="letter">
+        <h2 tabindex="-1">Несколько слов от меня</h2>
+        <p>Карина, знаешь, что я тебе хочу пожелать?</p>
+        <p>Когда ты заканчиваешь делать реснички и даёшь девушке зеркало, она на секунду замирает, а потом улыбается. Хочу, чтобы ты сама почаще так улыбалась.</p>
+        <p>Пусть у тебя будет побольше дней, когда смотришь на себя, на людей рядом и думаешь, как же тебе хорошо.</p>
+        <p>И пусть среди всех записей у тебя всегда будет окошко для себя.</p>
+        <span class="sign">Илья</span>
+      </div>
+      <button class="primary" data-next>Что дальше?</button>
+    </section>
+    <section id="tease" hidden>
+      <img class="present" src="assets/present.jpg" alt="">
+      <h2 tabindex="-1">Думаешь, это всё?</h2>
+      <p>Вообще-то я приготовил ещё кое-что. Но на этот раз решение за тобой.</p>
+      <button class="primary" data-next>Узнать, что внутри</button>
+    </section>
+    <section id="choice" hidden>
+      <h2 tabindex="-1">Теперь выбор за тобой, Карина!</h2>
+      <p>Какой подарок ты хотела бы получить?</p>
+      <div class="options">
+        <a id="money" target="_blank" rel="noopener noreferrer"><span class="spot pig"></span><strong>Денежный подарок</strong><small>На то, о чём мечтаешь</small></a>
+        <a id="surprise" target="_blank" rel="noopener noreferrer"><img src="assets/present.jpg" alt=""><strong>Подарок-сюрприз</strong><small>Немного интриги</small></a>
+      </div>
+      <small>Нажми на подарок. Откроется черновик в Telegram.<br>Отправить его сможешь только ты.</small>
+      <button class="plain later" data-next>Решу позже</button>
+    </section>
+    <section id="final" hidden>
+      <div class="ornament" aria-hidden="true"><svg><use href="#glint"/></svg></div>
+      <h2 tabindex="-1">С днём рождения, <em>Карина!</em></h2>
+      <p>Спасибо, что прошла это маленькое путешествие. Улыбайся чаще, будь счастлива и оставайся собой.</p>
+      <span class="sign">Илья</span>
+      <a id="retry" class="plain" hidden target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#plane"/></svg>Открыть черновик в Telegram</a>
+      <button id="again" class="plain">Пройти ещё раз</button>
+    </section>
+  </main>
+  <div id="status" role="status"></div>
+</body>
+</html>

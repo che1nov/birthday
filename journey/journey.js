@@ -170,30 +170,11 @@ offer('#money', 'Илья, спасибо за поздравление! Я бы
 offer('#surprise', 'Илья, спасибо за поздравление! Выбираю подарок-сюрприз 🎁');
 
 const nothing = $('#nothing');
-const question = $('#giftQuestion');
 nothing.onclick = () => {
-  const changed = nothing.classList.toggle('changed');
-  nothing.textContent = changed ? 'Надо!' : 'Ничего не надо';
-  if (changed) {
-    question.textContent = 'Ой, «ничего не» улетело с шариками 🎈';
-    burstAt(nothing);
-  } else {
-    question.textContent = 'Так и знал! Какой из двух? 😉';
-    if (!reduced.matches) {
-      document.querySelectorAll('.options a').forEach((card, i) => {
-        card.animate([{translate:'0 0'}, {translate:'0 -10px'}, {translate:'0 0'}],
-          {duration:420, delay:i*140});
-      });
-    }
-    $('.options').scrollIntoView({block:'nearest', behavior:reduced.matches ? 'instant' : 'smooth'});
-  }
-};
-$('#moreFireworks').onclick = () => {
-  question.textContent = 'Тогда ещё один салют в твою честь! ✨';
-  $('#moreFireworks').textContent = 'Ещё салют!';
-  nothing.classList.remove('changed');
-  nothing.textContent = 'Ничего не надо';
-  celebrate('final');
+  nothing.disabled = true;
+  nothing.textContent = 'Надо!';
+  $('#giftQuestion').textContent = 'Ой, «ничего не» улетело с шариками 🎈';
+  burstAt(nothing);
 };
 
 function atmosphere() {

@@ -174,8 +174,8 @@ small { font-size:.91rem; line-height:1.47; color:#81565b }
   border:1px solid #c36c83; border-radius:99px; font-weight:600;
   color:#943953; background:#fffaf6b0; transition:background .22s,color .22s;
 }
-#nothing.changed { color:white; background:var(--rose); animation:boing .48s ease-out }
-#nothing.changed::after {
+#nothing:disabled { color:white; background:var(--rose); opacity:1; animation:boing .48s ease-out }
+#nothing:disabled::after {
   content:'Ничего не' / ''; position:absolute; color:#943953; opacity:0;
   pointer-events:none; animation:flyAway 1s ease-out;
 }
@@ -184,8 +184,7 @@ small { font-size:.91rem; line-height:1.47; color:#81565b }
   from {opacity:1; transform:translate(-28px,-24px)}
   to {opacity:0; transform:translate(-74px,-115px) rotate(-23deg)}
 }
-.ending { display:flex; flex-wrap:wrap; justify-content:center; column-gap:1.4rem }
-.ending .plain { font-size:.875rem }
+#again { font-size:.875rem }
 #final p { max-width:28em }
 .ornament { display:flex; align-items:center; gap:1rem; color:var(--gold); margin-bottom:2rem }
 .ornament svg {width:2.6rem; height:2.6rem}
@@ -241,8 +240,6 @@ small { font-size:.91rem; line-height:1.47; color:#81565b }
   #choice .options a { padding:8px }
   #choice .options :is(img,.pig) { max-width:17svh }
   #nothing { margin-top:.8rem; min-height:46px }
-  .ending { column-gap:.8rem }
-  .ending .plain { font-size:.84rem }
 }
 @media (max-width:370px) {
   #steps { gap:6px }

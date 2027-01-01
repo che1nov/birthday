@@ -164,20 +164,36 @@ balloons.forEach(([left,top,hue,text], i) => {
 });
 
 function offer(id, text) {
-  const link = $(id);
-  link.href = 'https://t.me/che1nov?text=' + encodeURIComponent(text);
-  link.onclick = () => {
-    $('#retry').href = link.href;
-    $('#retry').hidden = false;
-    next();
-  };
+  $(id).href = 'https://t.me/che1nov?text=' + encodeURIComponent(text);
 }
 offer('#money', 'Илья, спасибо за поздравление! Я бы выбрала денежный подарок 😊');
 offer('#surprise', 'Илья, спасибо за поздравление! Выбираю подарок-сюрприз 🎁');
-$('#choice .later').onclick = () => {
-  $('#retry').hidden = true;
-  $('#retry').removeAttribute('href');
-  next();
+
+const nothing = $('#nothing');
+const question = $('#giftQuestion');
+nothing.onclick = () => {
+  const changed = nothing.classList.toggle('changed');
+  nothing.textContent = changed ? 'Надо!' : 'Ничего не надо';
+  if (changed) {
+    question.textContent = 'Ой, «ничего не» улетело с шариками 🎈';
+    burstAt(nothing);
+  } else {
+    question.textContent = 'Так и знал! Какой из двух? 😉';
+    if (!reduced.matches) {
+      document.querySelectorAll('.options a').forEach((card, i) => {
+        card.animate([{translate:'0 0'}, {translate:'0 -10px'}, {translate:'0 0'}],
+          {duration:420, delay:i*140});
+      });
+    }
+    $('.options').scrollIntoView({block:'nearest', behavior:reduced.matches ? 'instant' : 'smooth'});
+  }
+};
+$('#moreFireworks').onclick = () => {
+  question.textContent = 'Тогда ещё один салют в твою честь! ✨';
+  $('#moreFireworks').textContent = 'Ещё салют!';
+  nothing.classList.remove('changed');
+  nothing.textContent = 'Ничего не надо';
+  celebrate('final');
 };
 
 function atmosphere() {

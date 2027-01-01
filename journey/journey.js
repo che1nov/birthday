@@ -137,7 +137,7 @@ const balloons = [
   [60, 4, '#fa91a0','Пусть сегодня тебя балуют весь день!'],
   [80, 36, '#f5a574','Ты умеешь делать людей чуточку счастливее.']
 ];
-let remaining = balloons.length;
+const balloonGroup = $('#balloons');
 balloons.forEach(([left,top,hue,text], i) => {
   const balloon = document.createElement('button');
   balloon.style.cssText = `left:${left}%;top:${top}%;--hue:${hue};--delay:-${i * .71}s`;
@@ -146,21 +146,23 @@ balloons.forEach(([left,top,hue,text], i) => {
     balloon.disabled = true;
     balloon.classList.add('popped');
     $('#compliment').textContent = text;
-    burstAt(balloon);
-    if (--remaining === 0) {
-      $('#pop [data-next]').disabled = false;
-      $('#pop h2').textContent = 'Вот что было внутри';
-      $('#pop p').hidden = true;
-      const previous = balloons.filter(b => b[3] !== text).map(b => {
-        const line = document.createElement('span');
-        line.textContent = b[3];
-        return line;
-      });
-      $('#balloons').replaceChildren(...previous);
-      $('#balloons').classList.add('finished');
+    if (balloonGroup.querySelector('button:enabled')) {
+      burstAt(balloon);
+      return;
     }
+    $('#pop [data-next]').disabled = false;
+    $('#pop h2').textContent = 'Вот что было внутри';
+    $('#pop p').hidden = true;
+    const previous = balloons.filter((_, index) => index !== i).map(b => {
+      const line = document.createElement('span');
+      line.textContent = b[3];
+      return line;
+    });
+    balloonGroup.replaceChildren(...previous);
+    balloonGroup.classList.add('finished');
+    burstAt($('#compliment'));
   };
-  $('#balloons').append(balloon);
+  balloonGroup.append(balloon);
 });
 
 function offer(id, text) {
@@ -202,6 +204,7 @@ const ctx = canvas.getContext('2d');
 const palette = ['#d75279','#ffb29c','#ddb050','#f18ab6','#ffd87e','#bd70a2'];
 let particles = [], launches = [], frame, lastTime;
 function sizeSky() {
+  if (!ctx) return;
   const ratio = Math.min(2,devicePixelRatio);
   canvas.width = innerWidth * ratio;
   canvas.height = innerHeight * ratio;
@@ -262,12 +265,13 @@ function animate() {
   frame = requestAnimationFrame(draw);
 }
 function burstAt(node) {
-  if (reduced.matches) return;
+  if (!ctx || reduced.matches) return;
   const rect = node.getBoundingClientRect();
   scatter(rect.left+rect.width/2,rect.top+rect.height/2,24);
   animate();
 }
 function celebrate(id) {
+  if (!ctx) return;
   cancelAnimationFrame(frame);
   frame = 0;
   launches = [];

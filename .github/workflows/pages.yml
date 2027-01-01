@@ -32,6 +32,8 @@ jobs:
           mkdir -p _site/journey
           cp -R birthday/dist/. _site/
           cp -R journey/index.html journey/style.css journey/journey.js journey/assets _site/journey/
+          # Keep cached scripts and styles in sync with this release of the card.
+          sed -i -E "s/(journey\.js|style\.css)\"/\1?v=$GITHUB_SHA\"/g" _site/journey/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
